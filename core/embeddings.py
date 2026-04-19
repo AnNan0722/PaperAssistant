@@ -5,7 +5,7 @@ from openai import OpenAI
 def get_embeddings(texts: list[str], api_key: str, base_url: str, model: str = "text-embedding-v4") -> np.ndarray:
     """Batch embed texts via OpenAI API. Returns (N, dim) numpy array, L2-normalized."""
     client = OpenAI(api_key=api_key, base_url=base_url)
-    batch_size = 20
+    batch_size = 10
     all_embeddings = []
     for i in range(0, len(texts), batch_size):
         batch = texts[i:i + batch_size]
