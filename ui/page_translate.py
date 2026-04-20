@@ -20,8 +20,8 @@ def render_translate_page(config: Config):
         text_to_translate = st.text_area("Paste text to translate", height=200)
 
     if st.button("Translate", type="primary") and text_to_translate:
-        with st.spinner("Translating..."):
-            result = translate_text(text_to_translate, direction, config)
+        stream = translate_text(text_to_translate, direction, config)
+        result = st.write_stream(stream)
         st.session_state["translate_result"] = result
 
     if "translate_result" in st.session_state:

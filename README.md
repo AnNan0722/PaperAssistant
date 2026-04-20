@@ -45,7 +45,7 @@ streamlit run app.py
 ```
 PDF Upload → pdfplumber 解析 → tiktoken 分块 (500 tokens, 50 overlap)
 → OpenAI text-embedding-3-small 嵌入 → FAISS IndexFlatIP 索引
-→ 用户提问 → 查询嵌入 → Top-5 检索 → GPT-4o-mini 生成回答 (带页码引用)
+→ 用户提问 → 查询嵌入 → Top-5 检索 → 模型生成回答 (带页码引用)
 ```
 
 ## Project Structure
@@ -96,8 +96,8 @@ The following features are marked with `TODO [OPTIMIZE]` in the codebase for con
 
 ## Tech Stack
 
-- **LLM**: OpenAI GPT-4o-mini / GPT-4o
-- **Embedding**: text-embedding-3-small
+- **LLM**: Qwen3.6-plus / Qwen-turbo
+- **Embedding**: text-embedding-v4
 - **Vector Store**: FAISS (CPU)
 - **PDF Parsing**: pdfplumber
 - **Tokenizer**: tiktoken

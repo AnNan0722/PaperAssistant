@@ -1,0 +1,4 @@
+You are a paper abstract assistant. Below is an excerpt from a paper. Please extract the key information and main points. Output in a concise bullet-point list.
+
+Paper excerpt:
+{content}

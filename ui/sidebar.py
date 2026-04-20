@@ -10,6 +10,7 @@ from core.vector_store import VectorStore
 from core.retriever import Retriever
 
 
+
 def render_sidebar() -> Config | None:
     """Render sidebar: API key, PDF upload, model selection. Returns Config or None."""
     st.sidebar.title("PaperAssistant")
@@ -30,7 +31,7 @@ def render_sidebar() -> Config | None:
     )
     model = st.sidebar.selectbox(
         "Chat Model",
-        ["qwen3.6-plus", "qwen-max", "qwen-turbo"],
+        ["qwen3.6-flash", "qwen-max", "qwen-turbo"],
         index=0,
     )
     config.openai_api_key = api_key
@@ -44,7 +45,7 @@ def render_sidebar() -> Config | None:
     st.sidebar.divider()
     uploaded = st.sidebar.file_uploader("Upload PDF Paper", type=["pdf"])
 
-    if uploaded is not None and uploaded != st.session_state.get("_last_uploaded_name"):
+    if uploaded is not None and uploaded.name != st.session_state.get("_last_uploaded_name"):
         _process_pdf(uploaded, config)
         st.session_state["_last_uploaded_name"] = uploaded.name
 

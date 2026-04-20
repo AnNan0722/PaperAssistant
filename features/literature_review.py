@@ -1,11 +1,11 @@
 from pathlib import Path
-from core.llm import chat_completion
+from core.llm import chat_completion,chat_completion_stream
 from config import Config
 
 PROMPT_TEMPLATE = (Path(__file__).parent.parent / "prompts" / "review.txt").read_text(encoding="utf-8")
 
 
-def generate_review(paper_summaries: list[dict], topic: str, config: Config) -> str:
+def generate_review(paper_summaries: list[dict], topic: str, config: Config):
     """
     Generate a literature review from multiple paper summaries.
     paper_summaries: [{"title": str, "summary": str}, ...]
@@ -18,4 +18,4 @@ def generate_review(paper_summaries: list[dict], topic: str, config: Config) -> 
 
     prompt = PROMPT_TEMPLATE.replace("{topic}", topic).replace("{summaries}", summaries_text)
     messages = [{"role": "user", "content": prompt}]
-    return chat_completion(messages, config)
+    yield from chat_completion_stream(messages, config)
