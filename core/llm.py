@@ -27,8 +27,10 @@ def chat_completion_stream(messages: list[dict], config: Config):
         temperature=config.temperature,
         max_tokens=config.max_tokens,
         stream=True,
+   
     )
     for chunk in resp:
         text = chunk.choices[0].delta.content
         if text:
             yield text
+
